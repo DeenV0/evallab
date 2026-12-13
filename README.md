@@ -1,6 +1,6 @@
 # EvalLab 2.0
 
-[Open the review workspace](https://deenv0.github.io/lab/) · [Giao diện tiếng Việt](https://deenv0.github.io/lab/?lang=vi) · [Scoring guide](EVALUATION_RUBRIC.md)
+[Open the review workspace](https://kaivo.info.vn/lab/) · [Giao diện tiếng Việt](https://kaivo.info.vn/lab/?lang=vi) · [Scoring guide](EVALUATION_RUBRIC.md)
 
 Compare two Vietnamese responses to a technical question, document errors and explain a decision. Built with Python and browser-native JavaScript. The web app needs no account, model API or build step.
 
