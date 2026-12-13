@@ -1,17 +1,44 @@
-# EvalLab
+# EvalLab 2.0
 
-A Python CLI for auditing paired Vietnamese technical answer reviews. It checks record structure, unique prompts, numerical scores, critical flags and the final preference. A human reviewer still decides whether the content is accurate.
+[Open the review workspace](https://deenv0.github.io/lab/) · [Giao diện tiếng Việt](https://deenv0.github.io/lab/?lang=vi) · [Scoring guide](EVALUATION_RUBRIC.md)
 
-## Run from this folder (Python 3.10+, standard library)
+Compare two Vietnamese responses to a technical question, document errors and explain a decision. Built with Python and browser-native JavaScript. The web app needs no account, model API or build step.
 
-    python check.py
+## Try a review
+
+1. Choose an exercise or paste two anonymized answers in **New pair**.
+2. Rate both responses on seven criteria. Score every field from 1 to 5. A critical flag requires an error category.
+3. Explain your decision, optionally rewrite the response, and save. Compare your verdict with the practice key.
+4. Open Analytics to export completed work. JSON includes original text, ratings, error flags and notes. CSV includes summary metrics only.
+
+One current review is kept per case. Editing returns it to draft until you save again. Drafts and custom pairs use localStorage on this browser and origin. Clearing site data removes them. Do not enter confidential data. Export before changing browsers. Keys are visible in the source, so this is a practice tool.
+
+## ITBench-VI practice set
+
+100 synthetic exercises in Vietnamese with English and Vietnamese explanations. The first 12 are individual examples. The remaining 88 use eleven parameter sets across eight templates. These examples were prepared with AI assistance and have not been independently reviewed. They are not platform assessment questions or measurements of model quality. Key matches measure agreement with illustrative labels only.
+
+## Run locally
+
+Open lab/index.html or run these commands from the repository root with Python 3.10+ and Node 20+.
+
+    python -m http.server 8000 --bind 127.0.0.1
+    # Browse to http://127.0.0.1:8000/lab/
+
+    python generate.py
     python check.py examples/cases.jsonl
     python -m unittest -v
+    node test.cjs
 
-The fictional draft example prints IT-001 100 71 A draft. It is a scoring example, not a measurement of any AI service. Copy the JSONL record to build your own dataset. Use one UTF-8 JSON object per line with a unique IT- plus three digit ID. Valid categories are tickets, support, python and translation. Use origin synthetic or model, with provenance and evidence. A reviewed case requires reviewer and reviewed_on (YYYY-MM-DD).
+The standalone Python checker accepts annotated JSONL records like examples/cases.jsonl. The practice bank and browser JSON exports are separate formats. The example is a draft, not a human approval. Regenerate lab/bank.js after changing generate.py. The portfolio serves a copy of lab/ at DeenV0.github.io/lab/.
 
-## Review method
+## Browser tests
 
-Score accuracy, instruction following, reasoning, relevance, completeness, clarity and safety from 1 to 5. Their weights are 25, 20, 15, 10, 10, 10 and 10 percent. Divide the weighted sum by 5. If both answers have critical errors, return neither. Otherwise exclude the critical side. With no flags, a gap below 3 points means a tie. See EVALUATION_RUBRIC.md for the Vietnamese guide.
+    python -m pip install playwright
+    python -m playwright install chromium
+    python browser_test.py
 
-The checker stops at the first invalid record. Keep client information out of public data. Only publish reviews you have verified.
+Tests exercise scoring, local save, search, HTML escaping, custom pairs and export at widths 360 and 1280. The core CLI and generator only use the Python standard library.
+
+## Scoring
+
+Accuracy, instruction following, reasoning, relevance, completeness, clarity and safety have weights of 25, 20, 15, 10, 10, 10 and 10 percent. Divide the weighted sum by 5. Two critical errors disqualifying both sides yield neither. One flagged side loses. Otherwise a gap below three points gives a tie.
