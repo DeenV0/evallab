@@ -1,10 +1,16 @@
 # EvalLab 2.0
 
-[Open the review workspace](https://kaivo.info.vn/lab/) · [Giao diện tiếng Việt](https://kaivo.info.vn/lab/?lang=vi) · [Scoring guide](EVALUATION_RUBRIC.md)
+[Open the review workspace](https://kaivo.info.vn/lab/) · [Giao diện tiếng Việt](https://kaivo.info.vn/vi/lab/) · [Scoring guide](EVALUATION_RUBRIC.md)
 
 Compare two Vietnamese responses to a technical question, document errors and explain a decision. Built with Python and browser-native JavaScript. The web app needs no account, model API or build step.
 
 After saving a review, select **Review TXT** to download a readable copy with the prompt, responses, scores by criterion, verdict, reasoning and any suggested rewrite. Check for sensitive information before sharing.
+
+## Worked review · IT-001
+
+The prompt asks for a distinct count in one Vietnamese sentence. Both answers meet the length constraint. A counts three IDs and identifies the unique set. B counts all four events, including the repeated T02. I prefer A because B uses the wrong unit of analysis.
+
+[Read the case study](https://kaivo.info.vn/case-studies/#lab) · [Inspect the practice data](lab/bank.js) · [Check the scoring logic](lab/logic.js)
 
 ## Try a review
 
