@@ -4,6 +4,8 @@
 
 Compare two Vietnamese responses to a technical question, document errors and explain a decision. Built with Python and browser-native JavaScript. The web app needs no account, model API or build step.
 
+After saving a review, select **Review TXT** to download a readable copy with the prompt, responses, scores by criterion, verdict, reasoning and any suggested rewrite. Check for sensitive information before sharing.
+
 ## Try a review
 
 1. Choose an exercise or paste two anonymized answers in **New pair**.
