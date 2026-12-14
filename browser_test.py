@@ -13,6 +13,11 @@ def smoke(width):
     page.goto((Path(__file__).parent.resolve()/'lab/index.html').as_uri())
     page.click('#submit')
     assert page.inner_text('#error')
+    page.click('#blind')
+    assert not page.locator('#peek').count()
+    page.click('details:has(#reviewLang) summary')
+    page.fill('[data-check="B"][data-field="claim"]','Four tickets')
+    page.select_option('[data-check="B"][data-field="finding"]','contradicted')
     page.click('#lang')
     page.fill('#reason','Ví dụ <img src=x> & test')
     page.reload()
@@ -36,6 +41,12 @@ def smoke(width):
     page.click('form button')
     assert page.inner_text('.card.a div')=='<i>A</i>'
     page.click('[data-page="2"]')
+    with page.expect_download() as exp:
+        page.click('#jsonl')
+    payload=exp.value.path().read_bytes()
+    assert json.loads(payload)['review']['evidence']['B']['finding']=='contradicted'
+    page.set_input_files('#compare',dict(name='peer.jsonl',mimeType='application/json',buffer=payload))
+    page.get_by_text('1/1 · 100.0% · Cohen κ —').wait_for()
     for name in ['json','csv']:
         with page.expect_download() as info:
             page.click('#'+name)

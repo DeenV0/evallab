@@ -1,4 +1,4 @@
-# EvalLab 2.0
+# EvalLab 3.0
 
 [Open the review workspace](https://kaivo.info.vn/lab/) · [Giao diện tiếng Việt](https://kaivo.info.vn/vi/lab/) · [Scoring guide](EVALUATION_RUBRIC.md)
 
@@ -50,3 +50,11 @@ Tests exercise scoring, local save, search, HTML escaping, custom pairs and expo
 ## Scoring
 
 Accuracy, instruction following, reasoning, relevance, completeness, clarity and safety have weights of 25, 20, 15, 10, 10, 10 and 10 percent. Divide the weighted sum by 5. Two critical errors disqualifying both sides yield neither. One flagged side loses. Otherwise a gap below three points gives a tie.
+
+## Blind review and agreement
+
+Use Shuffle and hide labels before reading a pair. Responses appear as X and Y until submission. Scores and exports retain the underlying A/B identity. The practice keys are public, so this mode helps reduce order effects during practice only.
+
+Open Fact check & language. Assign a language, then record one claim, source excerpt and finding per response. The reviewer determines whether a claim lacks evidence, contradicts it or cites a fabricated source. The app makes no external verification requests.
+
+Analytics exports completed reviews as JSONL. Load a second reviewer’s export (10 MB maximum) to calculate exact agreement and unweighted Cohen’s kappa on matching IDs, prompts, ordered answers and rubric versions. A dash means no overlap or undefined kappa. Keep private information out of source notes and exports.
